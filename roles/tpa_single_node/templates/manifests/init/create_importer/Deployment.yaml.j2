@@ -21,29 +21,34 @@ spec:
           image: "{{ tpa_single_node_trustification_image }}"
           imagePullPolicy: IfNotPresent
           env:
-            - name: PGHOST
+            - name: TRUSTD_DB_HOST
               value: "{{ tpa_single_node_pg_host }}"
-            - name: PGPORT
+            - name: TRUSTD_DB_PORT
               value: "{{ tpa_single_node_pg_port }}"
-            - name: PGDATABASE
+            - name: TRUSTD_DB_NAME
               value: "{{ tpa_single_node_pg_db }}"
-            - name: PGUSER
+            - name: TRUSTD_DB_USER
               value: "{{ tpa_single_node_pg_user }}"
-            - name: PGPASSWORD
+            - name: TRUSTD_DB_PASSWORD
               value: "{{  tpa_single_node_pg_user_passwd }}"
-            - name: PGSSLMODE
+            - name: TRUSTD_DB_SSLMODE
               value: {{ tpa_single_node_pg_ssl_mode }}
+            # Importer configuration is sequential and only needs one connection.
+            - name: TRUSTD_DB_MIN_CONN
+              value: "1"
+            - name: TRUSTD_DB_MAX_CONN
+              value: "1"
           command:
-            - psql
-            - -v
-            - ON_ERROR_STOP=1
-            - -f
-            - /etc/importers/importers.sql
+            - trustd
+            - db
+            - importers
+            - --file
+            - /etc/importers/importers.json
           volumeMounts:
             - mountPath: /etc/importers
               name: create-importers
+              readOnly: true
       volumes:
         - name: create-importers
           configMap:
             name: create-importers
-

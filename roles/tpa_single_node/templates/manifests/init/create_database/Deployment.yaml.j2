@@ -21,42 +21,27 @@ spec:
           image: "{{ tpa_single_node_trustification_image }}"
           imagePullPolicy: IfNotPresent
           env:
-            - name: PGHOST
+            # connect using the administrative database settings
+            - name: TRUSTD_DB_HOST
               value: "{{ tpa_single_node_pg_host }}"
-            - name: PGPORT
+            - name: TRUSTD_DB_PORT
               value: "{{ tpa_single_node_pg_port }}"
-            - name: PGDATABASE
+            - name: TRUSTD_DB_NAME
               value: "{{ tpa_single_node_pg_admin_db }}"
-            - name: PGUSER
+            - name: TRUSTD_DB_USER
               value: "{{ tpa_single_node_pg_admin }}"
-            - name: PGPASSWORD
+            - name: TRUSTD_DB_PASSWORD
               value: "{{  tpa_single_node_pg_admin_passwd }}"
-            - name: PGSSLMODE
+            - name: TRUSTD_DB_SSLMODE
               value: {{ tpa_single_node_pg_ssl_mode }}
-            - name: DB_NAME
+            # create the database and user with the application settings
+            - name: TRUSTD_DB_PROVISION_NAME
               value: "{{ tpa_single_node_pg_db }}"
-            - name: DB_USERNAME
+            - name: TRUSTD_DB_PROVISION_USER
               value: "{{ tpa_single_node_pg_user }}"
-            - name: DB_PASSWORD
+            - name: TRUSTD_DB_PROVISION_PASSWORD
               value: "{{ tpa_single_node_pg_user_passwd }}"
           command:
-            - psql
-            - --echo-all
-            - -v
-            - ON_ERROR_STOP=1
-            - -v
-            - db_name=$(DB_NAME)
-            - -v
-            - db_user=$(DB_USERNAME)
-            - -v
-            - db_password=$(DB_PASSWORD)
-            - -f
-            - /etc/init-data/init.sql
-          volumeMounts:
-            - mountPath: /etc/init-data
-              name: init-data
-      volumes:
-        - name: init-data
-          configMap:
-            name: create-db
-
+            - trustd
+            - db
+            - provision
