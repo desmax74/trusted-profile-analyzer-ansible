@@ -1,4 +1,4 @@
-## [3.1.2] - 2026-12-8
+## [3.1.3] - 2026-12-11
 
 ### Release Summary
 RHTPA 3.1.3 Update base images and libraries

@@ -1,7 +1,7 @@
 - name: Trustification
   hosts: trustification
   vars:
-    tpa_single_node_trustification_image: registry.redhat.io/rhtpa/rhtpa-rhel10:7807f5a34ab3b08dc52f3eb25c7ff5da81aa565f # noqa yaml[line-length]
+    tpa_single_node_trustification_image: registry.redhat.io/rhtpa/rhtpa-rhel10:6f928a86d9e1488a8f71a93c47d543314d9bb99d # noqa yaml[line-length]
   vars_files:
     - vars/main.yml
   tasks:
